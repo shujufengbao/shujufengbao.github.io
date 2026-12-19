@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://datastrom.net',
+  site: 'https://shujufengbao.github.io',
   base: '/',
   trailingSlash: 'always',
   integrations: [sitemap()],
