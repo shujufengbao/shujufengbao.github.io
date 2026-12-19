@@ -305,13 +305,16 @@ Resolve-DnsName www.datastrom.net -Type CNAME
 | 循环跳转 | 是否同时配置 Spaceship URL Redirect、Cloudflare 代理或其他跳转 |
 | 时好时坏 | DNS 是否仍在传播，或多个 DNS 服务商之间是否存在冲突 |
 
-## 当前边界
+## 部署记录
 
-本仓库提供网站代码、构建与部署配置。除非另有明确的操作记录，不表示已经替你：
+2026-12-19 已执行：
 
-- 创建或推送 GitHub 仓库；
-- 启用 GitHub Pages；
-- 修改 GitHub Custom domain；
-- 修改 Spaceship Nameservers 或 DNS 记录；
-- 创建小红书、抖音等账号；
-- 验证线上 DNS、HTTPS 或重定向结果。
+- 网站推送至 `hiszm/shujufengbao` 的 `main` 分支，部署提交为 `c1df058`；
+- GitHub Actions 运行 `50450679891` 的 build 与 deploy 均成功；
+- GitHub Pages 使用 `workflow`，Custom domain 为 `datastrom.net`；
+- Spaceship Nameservers 保持 `launch1.spaceship.net`、`launch2.spaceship.net`；
+- 根域名四条 GitHub A 记录和 `www CNAME hiszm.github.io` 已保存，并在权威 Nameserver 验证；
+- 通过 GitHub 节点验证首页、账号页、栏目、文章、RSS 和公众号二维码均返回 200；
+- HTTPS 证书已签发，Enforce HTTPS 已开启；`https://datastrom.net` 返回 200，`https://www.datastrom.net` 跳转到根域名。
+
+小红书、抖音仍为敬请期待，未创建账号或虚假链接。
