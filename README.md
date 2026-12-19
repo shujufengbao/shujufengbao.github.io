@@ -85,7 +85,7 @@ public/brand/wechat-qr.png
 
 当前账号来源：
 
-- GitHub：`https://github.com/hiszm`，由现有仓库远程地址核实；
+- GitHub：`https://github.com/shujufengbao`，由现有仓库远程地址核实；
 - CSDN“数据风暴 DataStorm”：`https://hiszm.blog.csdn.net/`，由作者提供；
 - 公众号“何止代码”：已配置作者提供的真实二维码；
 - 小红书、抖音：敬请期待，无链接；
@@ -203,22 +203,22 @@ Advanced DNS Manager
 
 | Type | Host Name | Value | TTL |
 |---|---|---|---|
-| CNAME | `www` | `hiszm.github.io` | Automatic 或 1 hour |
+| CNAME | `www` | `shujufengbao.github.io` | Automatic 或 1 hour |
 
 即使使用项目仓库，CNAME 也只指向 GitHub 用户名，不包含仓库名。
 
 正确：
 
 ```text
-hiszm.github.io
+shujufengbao.github.io
 ```
 
 错误：
 
 ```text
-https://hiszm.github.io
-hiszm.github.io/
-hiszm.github.io/shujufengbao
+https://shujufengbao.github.io
+shujufengbao.github.io/
+shujufengbao.github.io/shujufengbao
 ```
 
 ### 第五步：清理冲突记录
@@ -289,7 +289,7 @@ Resolve-DnsName www.datastrom.net -Type CNAME
 预期：
 
 - 根域名返回四组 GitHub Pages IP；
-- `www.datastrom.net` 返回 `hiszm.github.io.`；
+- `www.datastrom.net` 返回 `shujufengbao.github.io.`；
 - `www` 自动跳转到根域名；
 - 根域名返回正常页面，而不是 GitHub 404。
 
@@ -309,11 +309,11 @@ Resolve-DnsName www.datastrom.net -Type CNAME
 
 2026-12-19 已执行：
 
-- 网站推送至 `hiszm/shujufengbao` 的 `main` 分支，部署提交为 `c1df058`；
+- 网站推送至 `shujufengbao/shujufengbao` 的 `main` 分支，部署提交为 `c1df058`；
 - GitHub Actions 运行 `50450679891` 的 build 与 deploy 均成功；
 - GitHub Pages 使用 `workflow`，Custom domain 为 `datastrom.net`；
 - Spaceship Nameservers 保持 `launch1.spaceship.net`、`launch2.spaceship.net`；
-- 根域名四条 GitHub A 记录和 `www CNAME hiszm.github.io` 已保存，并在权威 Nameserver 验证；
+- 根域名四条 GitHub A 记录和 `www CNAME shujufengbao.github.io` 已保存，并在权威 Nameserver 验证；
 - 通过 GitHub 节点验证首页、账号页、栏目、文章、RSS 和公众号二维码均返回 200；
 - HTTPS 证书已签发，Enforce HTTPS 已开启；`https://datastrom.net` 返回 200，`https://www.datastrom.net` 跳转到根域名。
 

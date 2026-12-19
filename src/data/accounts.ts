@@ -41,8 +41,8 @@ export const accounts: Account[] = [
   },
   {
     platform: 'GitHub',
-    displayName: 'DataStorm · @hiszm',
-    url: 'https://github.com/hiszm',
+    displayName: 'DataStorm · @shujufengbao',
+    url: 'https://github.com/shujufengbao',
     description: '实验代码、模板、样例数据和复现资产。',
     status: 'active',
     icon: 'github',
