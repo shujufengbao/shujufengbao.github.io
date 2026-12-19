@@ -1,0 +1,63 @@
+---
+import { navigation, site } from '../data/site';
+
+const pathname = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="DataStorm 首页">
+      <img src="/brand/avatar.png" width="42" height="42" alt="" />
+      <span class="brand__text"><strong>{site.name}</strong><small>{site.chineseName}</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      {navigation.map((item) => (
+        <a href={item.href} class:list={[{ active: pathname.startsWith(item.href) }]} aria-current={pathname.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+    </nav>
+    <a class="header-signal" href="/experiments/verified-content-workflow/"><span></span>正在验证</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="主题模式：自动，跟随系统">
+      <svg data-icon="auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+      <svg data-icon="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <svg data-icon="dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span data-theme-label>自动</span>
+    </button>
+  </div>
+</header>
+
+<script>
+  type ThemePreference = 'auto' | 'light' | 'dark';
+
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const label = document.querySelector<HTMLElement>('[data-theme-label]');
+  const themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const initial = root.dataset.theme;
+  let preference: ThemePreference = initial === 'light' || initial === 'dark' ? initial : 'auto';
+
+  function applyTheme(persist = false) {
+    const resolved = preference === 'auto' ? (systemDark.matches ? 'dark' : 'light') : preference;
+    const labels: Record<ThemePreference, string> = { auto: '自动', light: '浅色', dark: '深色' };
+    root.dataset.theme = preference;
+    if (label) label.textContent = labels[preference];
+    if (themeMeta) themeMeta.content = resolved === 'dark' ? '#07111f' : '#f3f6fa';
+    button?.setAttribute('aria-label', `主题模式：${labels[preference]}${preference === 'auto' ? `，当前${resolved === 'dark' ? '深色' : '浅色'}，跟随系统` : ''}。点击切换`);
+    if (persist) {
+      try {
+        localStorage.setItem('datastorm-theme', preference);
+      } catch {}
+    }
+  }
+
+  button?.addEventListener('click', () => {
+    const order: ThemePreference[] = ['auto', 'light', 'dark'];
+    preference = order[(order.indexOf(preference) + 1) % order.length];
+    applyTheme(true);
+  });
+
+  systemDark.addEventListener('change', () => {
+    if (preference === 'auto') applyTheme();
+  });
+
+  applyTheme();
+</script>

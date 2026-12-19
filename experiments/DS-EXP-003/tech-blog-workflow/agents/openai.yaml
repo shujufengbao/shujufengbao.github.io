@@ -1,0 +1,8 @@
+interface:
+  display_name: "AI Tech Blog Workflow"
+  short_description: "Discover, verify, write, validate and package AI tech blogs across agents."
+  brand_color: "#4F7CAC"
+  default_prompt: "使用 $tech-blog-workflow 读取 https://tophub.today/c/tech 和当前文章库，给出编号候选，等我确认后再创作。"
+
+policy:
+  allow_implicit_invocation: true

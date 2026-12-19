@@ -1,0 +1,34 @@
+---
+import { accounts } from '../data/accounts';
+import { site } from '../data/site';
+
+const linkedAccounts = accounts.filter((account) => account.url);
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/">
+        <img src="/brand/avatar.png" width="48" height="48" alt="" />
+        <span class="brand__text"><strong>{site.name}</strong><small>{site.domain}</small></span>
+      </a>
+      <p>{site.slogan}<br />{site.tagline}</p>
+    </div>
+    <div class="footer-links">
+      <p class="eyebrow">EXPLORE</p>
+      <a href="/ai-first-aid/">AI急救室</a>
+      <a href="/teardown/">拆轮子</a>
+      <a href="/tools/">工具箱</a>
+      <a href="/anti-anxiety/">反焦虑</a>
+      <a href="/experiments/">实验归档</a>
+    </div>
+    <div class="footer-links">
+      <p class="eyebrow">FOLLOW</p>
+      {linkedAccounts.map((account) => <a href={account.url} target="_blank" rel="noopener noreferrer">{account.platform} · {account.displayName}</a>)}
+      <a href="/accounts/">全部账号</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {new Date().getFullYear()} DataStorm. 保留历史技术内容，持续验证新的问题。</p>
+    <div><a href="/rss.xml">RSS</a><a href="/sitemap-index.xml">Sitemap</a><a href={site.repository} target="_blank" rel="noopener noreferrer">网站源码</a></div>
+  </div>
+</footer>

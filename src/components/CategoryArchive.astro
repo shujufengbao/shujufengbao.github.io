@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import ContentCard from './ContentCard.astro';
+import type { Category } from '../data/categories';
+import { getArticlesByCategory } from '../data/content';
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const categoryArticles = getArticlesByCategory(category.slug);
+---
+<BaseLayout title={category.name} description={category.description}>
+  <PageHero eyebrow={`${category.index} / ${category.englishName}`} title={`${category.icon} ${category.name}`} description={category.longDescription} index={category.index} />
+  <section class="section">
+    <div class="container">
+      <div class="archive-meta"><span><strong>{String(categoryArticles.length).padStart(2, '0')}</strong> 篇内容摘要</span><span>持续整理历史稿件与新增内容</span></div>
+      <div class="content-grid">
+        {categoryArticles.map((article) => <ContentCard article={article} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,7 @@
+---
+import CategoryArchive from '../../components/CategoryArchive.astro';
+import { getCategory } from '../../data/categories';
+
+const category = getCategory('tools')!;
+---
+<CategoryArchive category={category} />

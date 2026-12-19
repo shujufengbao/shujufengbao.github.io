@@ -1,0 +1,23 @@
+---
+import type { Experiment } from '../data/experiments';
+
+interface Props {
+  experiment: Experiment;
+  detailed?: boolean;
+}
+
+const { experiment, detailed = false } = Astro.props;
+---
+<article class="experiment-card">
+  <a href={`/experiments/${experiment.slug}/`}>
+    <div class="experiment-card__top">
+      <span class="experiment-card__id">{experiment.id}</span>
+      <span class:list={['experiment-status', `experiment-status--${experiment.status}`]}>{experiment.statusLabel}</span>
+    </div>
+    <p class="experiment-card__topic">{experiment.topic}</p>
+    <h3>{experiment.title}</h3>
+    <p class="experiment-card__summary">{experiment.summary}</p>
+    {detailed && <p class="experiment-card__question"><strong>核心问题</strong>{experiment.question}</p>}
+    <div class="experiment-card__footer"><time datetime={experiment.date}>{experiment.date}</time><span>查看实验 <b aria-hidden="true">↗</b></span></div>
+  </a>
+</article>

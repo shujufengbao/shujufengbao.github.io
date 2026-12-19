@@ -1,0 +1,6 @@
+{
+  "name": "tech-blog-workflow",
+  "version": "1.1.0",
+  "entry": "SKILL.md",
+  "description": "Cross-agent AI technology discovery, verified writing, validation and packaging workflow."
+}

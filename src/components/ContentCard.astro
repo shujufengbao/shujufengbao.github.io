@@ -1,0 +1,27 @@
+---
+import type { Article } from '../data/content';
+import { getArticleUrl } from '../data/content';
+import { getCategory } from '../data/categories';
+
+interface Props {
+  article: Article;
+  showImage?: boolean;
+}
+
+const { article, showImage = true } = Astro.props;
+const category = getCategory(article.category);
+---
+<article class="content-card">
+  <a class="content-card__link" href={getArticleUrl(article)} aria-label={`阅读：${article.title}`}>
+    {showImage && <div class="content-card__image"><img src={article.cover} alt="" width="800" height="450" loading="lazy" /></div>}
+    <div class="content-card__body">
+      <div class="content-card__meta"><span>{category?.name}</span><span>{article.readingTime} 分钟</span></div>
+      <h3>{article.title}</h3>
+      <p>{article.excerpt}</p>
+      <div class="content-card__bottom">
+        <div class="tag-list">{article.tags.slice(0, 2).map((tag) => <span>{tag}</span>)}</div>
+        <span class="circle-arrow" aria-hidden="true">↗</span>
+      </div>
+    </div>
+  </a>
+</article>

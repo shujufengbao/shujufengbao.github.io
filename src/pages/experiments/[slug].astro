@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { experiments } from '../../data/experiments';
+import type { Experiment } from '../../data/experiments';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return experiments.map((experiment) => ({
+    params: { slug: experiment.slug },
+    props: { experiment },
+  }));
+}
+
+interface Props {
+  experiment: Experiment;
+}
+
+const { experiment } = Astro.props;
+const assetUrl = `${site.repository}/tree/main/${experiment.assetPath}`;
+---
+<BaseLayout title={`${experiment.id} ${experiment.title}`} description={experiment.summary} image={experiment.cover}>
+  <header class="article-header container">
+    <div class="article-header__inner">
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span>/</span><a href="/experiments/">实验归档</a><span>/</span><span>{experiment.id}</span></nav>
+      <p class="eyebrow">{experiment.id} / {experiment.topic}</p>
+      <h1>{experiment.title}</h1>
+      <p class="article-header__excerpt">{experiment.summary}</p>
+      <div class="article-meta"><span>{experiment.statusLabel}</span><span>记录日期 <time datetime={experiment.date}>{experiment.date}</time></span></div>
+    </div>
+  </header>
+  <div class="container experiment-detail">
+    <div class="experiment-detail__main">
+      <div class="experiment-detail__image"><img src={experiment.cover} alt={`${experiment.title}实验图`} width="1600" height="900" /></div>
+      <section>
+        <p class="eyebrow">01 / QUESTION</p>
+        <h2>要回答的问题</h2>
+        <p>{experiment.question}</p>
+      </section>
+      <section>
+        <p class="eyebrow">02 / METHOD</p>
+        <h2>方法与过程</h2>
+        <ol>{experiment.method.map((item) => <li>{item}</li>)}</ol>
+      </section>
+      <section>
+        <p class="eyebrow">03 / FINDINGS</p>
+        <h2>当前发现</h2>
+        <ul>{experiment.findings.map((item) => <li>{item}</li>)}</ul>
+      </section>
+      <section class="limit-box">
+        <p class="eyebrow">04 / LIMITS</p>
+        <h2>结论边界</h2>
+        <ul>{experiment.limits.map((item) => <li>{item}</li>)}</ul>
+      </section>
+    </div>
+    <aside class="experiment-detail__aside">
+      <dl class="experiment-facts">
+        <div><dt>EXPERIMENT</dt><dd>{experiment.id}</dd></div>
+        <div><dt>TOPIC</dt><dd>{experiment.topic}</dd></div>
+        <div><dt>STATUS</dt><dd>{experiment.statusLabel}</dd></div>
+        <div><dt>RECORDED</dt><dd>{experiment.date}</dd></div>
+      </dl>
+      <a class="button button--dark" style="width: 100%; margin-top: 16px;" href={assetUrl} target="_blank" rel="noopener noreferrer">查看复现资产<span aria-hidden="true">↗</span></a>
+      <a class="text-link" style="margin-top: 24px;" href={site.feedback} target="_blank" rel="noopener noreferrer">反馈问题或建议<span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</BaseLayout>

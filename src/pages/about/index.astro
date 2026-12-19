@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site } from '../../data/site';
+---
+<BaseLayout title="关于" description="关于 DataStorm 数据风暴：个人简介、已有技术资产、品牌迁移说明与联系方式。">
+  <PageHero eyebrow="ABOUT DATASTROM" title="关于" description="DataStorm 是统一的品牌坐标，datastrom.net 则把分散的账号、内容、代码与实验连接在一起。" index="DS" />
+  <section class="section">
+    <div class="container about-grid">
+      <div>
+        <p class="eyebrow">PROFILE</p>
+        <h2>个人简介</h2>
+        <p>我是一名持续关注数据仓库、AI 应用和工程实践的技术创作者。已有内容覆盖大数据、Python、机器学习、向量数据库、AI 编程与内容工作流。</p>
+        <p>相比追逐每一个新名词，我更关心一个方案解决什么真实问题、结论由什么证据支持，以及别人能否按相同步骤复现。</p>
+      </div>
+      <div>
+        <p class="eyebrow">BRAND</p>
+        <h2>DataStorm｜数据风暴</h2>
+        <p>{site.description}</p>
+        <p><strong>{site.slogan}</strong><br />{site.tagline}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="container">
+      <div class="about-statement">
+        <p><strong>品牌迁移，不是删除历史。</strong></p>
+        <p>CSDN 使用“数据风暴 DataStorm”作为技术知识库的展示名；公众号“何止代码”继续承载深度解释与系列文章。DataStorm（数据风暴）用于连接新增内容、全网账号与实验资产，各平台按实际情况逐步调整。</p>
+        <p>历史稿件的公开案例、教学演示与独立实测分别标注。迁移到本站的内容摘要不暗示已在其他平台发布。</p>
+      </div>
+      <ul class="asset-list">
+        <li><span class="asset-list__number">01</span><div><strong>文章与知识库</strong><p>既有数据仓库、B 端答疑、智能客服、向量数据库、AI 工具与科技观察稿件。</p></div></li>
+        <li><span class="asset-list__number">02</span><div><strong>可复现代码与原始数据</strong><p>Milvus 基准脚本和逐次查询结果、Schema RAG 演示、固定依赖和图表。</p></div></li>
+        <li><span class="asset-list__number">03</span><div><strong>模板与工作流</strong><p>项目交接 HANDOFF、跨智能体技术博文流程、文章校验与分享包校验工具。</p></div></li>
+        <li><span class="asset-list__number">04</span><div><strong>正在验证的产品方向</strong><p>把已有内容工作流变成真正可用的创作者工具；是否成立仍由使用反馈和持续验证决定。</p></div></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container contact-panel">
+      <div><p class="eyebrow">CONTACT</p><h2>联系与反馈</h2><p>代码、复现和产品问题请通过 GitHub Issues；深度内容可通过公众号“何止代码”持续关注。</p></div>
+      <div class="button-row"><a class="button button--dark" href={site.feedback} target="_blank" rel="noopener noreferrer">GitHub 反馈</a><a class="text-link" href="/accounts/">查看账号汇总<span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+</BaseLayout>

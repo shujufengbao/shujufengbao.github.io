@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AccountCard from '../components/AccountCard.astro';
+import ContentCard from '../components/ContentCard.astro';
+import ExperimentCard from '../components/ExperimentCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { featuredAccounts } from '../data/accounts';
+import { articles } from '../data/content';
+import { featuredExperiments } from '../data/experiments';
+import { categories } from '../data/categories';
+import { site } from '../data/site';
+
+const featuredContent = articles.filter((article) => article.featured);
+---
+<BaseLayout>
+  <section class="home-hero">
+    <div class="container home-hero__grid">
+      <div>
+        <img class="hero-avatar" src="/brand/avatar.png" width="88" height="88" alt="DataStorm 数据风暴头像" />
+        <p class="hero-kicker">DATA · AI · REPRODUCIBLE EXPERIMENTS</p>
+        <h1>DataStorm<span>｜数据风暴</span></h1>
+        <p class="hero-tagline">{site.slogan}</p>
+        <p class="hero-intro"><strong>{site.tagline}</strong><br />{site.description}</p>
+        <div class="button-row">
+          <a class="button button--primary" href="/experiments/">查看真实实验<span aria-hidden="true">↗</span></a>
+          <a class="button button--ghost" href="/accounts/">全网账号导航</a>
+        </div>
+      </div>
+      <aside class="hero-focus" aria-label="当前项目方向">
+        <div class="hero-focus__top"><p class="eyebrow">CURRENT FOCUS</p><span class="live-dot">VALIDATING</span></div>
+        <h2>让内容生产留下<br />可核验的证据</h2>
+        <p>正在验证面向数据与 AI 创作者的内容生产与实验交付工具，而不是预设产品已经成立。</p>
+        <div class="hero-focus__metrics">
+          <div><strong>03</strong><span>归档实验</span></div>
+          <div><strong>05</strong><span>平台入口</span></div>
+        </div>
+        <a href="/experiments/verified-content-workflow/">查看验证进展<span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <div class="signal-strip">
+    <div class="container signal-strip__inner">
+      <div><strong>真实问题 → 数据证据 → 可复现结果</strong><span>DataStorm 的内容与实验方法</span></div>
+      <div><strong>AI急救室</strong><span>定位问题，救回工作流</span></div>
+      <div><strong>拆轮子</strong><span>理解原理与系统结构</span></div>
+      <div><strong>工具箱</strong><span>比较成本，选对工具</span></div>
+      <div><strong>反焦虑</strong><span>积累可控的能力与行动</span></div>
+    </div>
+  </div>
+
+  <section class="section section--white" id="accounts">
+    <div class="container">
+      <SectionHeading eyebrow="01 / ACCOUNT MATRIX" title="在一个入口，找到所有 DataStorm" description="不同平台承载不同表达；状态与地址如实展示，未创建的账号不提供虚假链接。" href="/accounts/" linkLabel="账号汇总" />
+      <div class="account-grid">
+        {featuredAccounts.map((account) => <AccountCard account={account} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="content">
+    <div class="container">
+      <SectionHeading eyebrow="02 / ARTICLE COLUMNS" title="四个栏目，找到此刻需要的答案" description="从 AI 使用故障到底层原理，从工具选择到职业成长，每个栏目只解决一类真实问题。" />
+      <div class="category-grid">
+        {categories.map((category) => (
+          <a class="category-card" href={`/${category.slug}/`}>
+            <div class="category-card__top"><span class="category-card__icon" aria-hidden="true">{category.icon}</span><span>{category.index}</span></div>
+            <h3>{category.name}</h3>
+            <p>{category.tagline}</p>
+            <span class="category-card__link">进入栏目<span aria-hidden="true">↗</span></span>
+          </a>
+        ))}
+      </div>
+      <div class="content-grid content-grid--four">
+        {featuredContent.map((article) => <ContentCard article={article} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="experiments">
+    <div class="container">
+      <SectionHeading eyebrow="03 / EXPERIMENT ARCHIVE" title="不只展示结果，也保留复现路径" description="每个实验公开问题、方法、发现与限制。数字只在对应环境里成立。" href="/experiments/" linkLabel="查看全部实验" />
+      <div class="experiment-grid">
+        {featuredExperiments.map((experiment) => <ExperimentCard experiment={experiment} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="project">
+    <div class="container">
+      <div class="product-panel">
+        <div>
+          <p class="eyebrow">04 / PRODUCT VALIDATION</p>
+          <h2>正在验证的副业产品：<br />可核验内容工作流</h2>
+          <p class="product-panel__intro">面向需要持续输出技术内容的创作者，把选题、原始资料、实验、配图与交付检查连接起来。现有原型是 tech-blog-workflow，当前仍处于价值验证阶段。</p>
+          <div class="button-row">
+            <a class="button button--dark" href="/experiments/verified-content-workflow/">查看实验与边界</a>
+            <a class="text-link" href={site.feedback} target="_blank" rel="noopener noreferrer">提交使用反馈<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="product-panel__questions">
+          <h3>它适合解决什么问题？</h3>
+          <ol>
+            <li>选题、正文、代码和结果分散，难以交接与复现。</li>
+            <li>资料核验和发布前检查依赖记忆，容易漏项。</li>
+            <li>实验资产无法直接成为可信内容与复用模板。</li>
+          </ol>
+          <p class="page-intro-note">不承诺自动完成事实判断与发布</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="about">
+    <div class="container about-preview">
+      <div>
+        <p class="eyebrow">05 / ABOUT DATASTROM</p>
+        <h2>已有资产，<br />新的品牌坐标。</h2>
+        <p class="about-preview__lead">DataStorm 背后是一位持续关注数据仓库、AI 应用与工程实践的技术创作者。网站承接既有稿件和代码，也记录品牌从分散平台走向统一入口的过程。</p>
+        <div class="about-preview__links">
+          <a class="text-link" href="/about/">个人与品牌介绍<span aria-hidden="true">↗</span></a>
+          <a class="text-link" href={site.feedback} target="_blank" rel="noopener noreferrer">联系与反馈<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <ul class="asset-list">
+        <li><span class="asset-list__number">01</span><div><strong>历史技术内容</strong><p>数据仓库、向量数据库、Python、机器学习与 AI 编程稿件继续保留。</p></div></li>
+        <li><span class="asset-list__number">02</span><div><strong>代码与实测资产</strong><p>Milvus 基准测试、Schema RAG、原始 JSON、图表与固定依赖。</p></div></li>
+        <li><span class="asset-list__number">03</span><div><strong>模板与工作流</strong><p>HANDOFF 模板、文章校验工具和跨智能体内容工作流。</p></div></li>
+        <li><span class="asset-list__number">04</span><div><strong>品牌迁移说明</strong><p>CSDN 使用“数据风暴 DataStorm”展示名，公众号“何止代码”继续承载深度文章。</p></div></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

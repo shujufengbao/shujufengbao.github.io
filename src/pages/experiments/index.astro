@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ExperimentCard from '../../components/ExperimentCard.astro';
+import { experiments } from '../../data/experiments';
+import { site } from '../../data/site';
+---
+<BaseLayout title="实验归档" description="DataStorm 可复现实验与副业产品验证：公开问题、方法、发现、限制和复现资产。">
+  <PageHero eyebrow="EXPERIMENT ARCHIVE" title="实验归档" description="实验不是结果海报。这里保留问题、方法、关键发现、适用边界和代码入口；产品验证也允许得出“不成立”的结论。" index="03" />
+  <section class="section section--dark">
+    <div class="container">
+      <div class="experiment-grid">
+        {experiments.map((experiment) => <ExperimentCard experiment={experiment} detailed />)}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container contact-panel">
+      <div><p class="eyebrow">FEEDBACK LOOP</p><h2>有真实问题，欢迎一起验证</h2><p>可以反馈复现问题、使用场景或产品建议。反馈不代表承诺采纳，问题与证据会优先记录。</p></div>
+      <a class="button button--dark" href={site.feedback} target="_blank" rel="noopener noreferrer">在 GitHub 提交反馈<span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

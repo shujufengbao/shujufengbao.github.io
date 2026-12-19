@@ -1,0 +1,5 @@
+chromadb==0.5.23
+fastembed==0.4.2
+posthog==3.7.0
+mmh3>=4.1,<5
+wrapt>=1,<2

@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  index?: string;
+}
+
+const { eyebrow, title, description, index } = Astro.props;
+---
+<header class="page-hero container">
+  <div>
+    <p class="eyebrow">{eyebrow}</p>
+    <h1>{title}</h1>
+    <p class="page-hero__description">{description}</p>
+  </div>
+  {index && <span class="page-hero__index" aria-hidden="true">{index}</span>}
+</header>

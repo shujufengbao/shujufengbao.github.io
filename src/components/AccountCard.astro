@@ -1,0 +1,47 @@
+---
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { Account } from '../data/accounts';
+import { statusLabels } from '../data/accounts';
+import AccountIcon from './AccountIcon.astro';
+
+interface Props {
+  account: Account;
+  detailed?: boolean;
+}
+
+const { account, detailed = false } = Astro.props;
+const Tag = account.url ? 'a' : 'article';
+const linkProps = account.url ? { href: account.url, target: '_blank', rel: 'noopener noreferrer' } : {};
+const qrExists = account.qrImage ? existsSync(resolve(process.cwd(), 'public', account.qrImage.replace(/^\/+/, ''))) : false;
+const availability = account.status === 'planned'
+  ? '敬请期待'
+  : account.url
+    ? '前往平台'
+    : qrExists
+      ? '微信扫码关注'
+      : account.platform === '公众号'
+        ? '二维码待补充'
+      : '主页地址待补充';
+---
+<Tag class:list={['account-card', `account-card--${account.status}`, { 'account-card--detailed': detailed }]} {...linkProps}>
+  <div class="account-card__top">
+    <AccountIcon name={account.icon} />
+    <span class:list={['status', `status--${account.status}`]}>{statusLabels[account.status]}</span>
+  </div>
+  <div class="account-card__body">
+    <p class="account-card__platform">{account.platform}</p>
+    <h3>{account.displayName}</h3>
+    <p>{account.description}</p>
+  </div>
+  {detailed && qrExists && account.qrImage && (
+    <div class="account-card__qr">
+      <img src={account.qrImage} alt={`${account.displayName}公众号二维码`} width="180" height="180" loading="lazy" />
+      <span>微信扫码关注</span>
+    </div>
+  )}
+  <div class="account-card__footer">
+    <span>{availability}</span>
+    {account.url && <span aria-hidden="true">↗</span>}
+  </div>
+</Tag>

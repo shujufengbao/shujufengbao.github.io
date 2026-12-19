@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import AccountCard from '../../components/AccountCard.astro';
+import { accounts } from '../../data/accounts';
+---
+<BaseLayout title="全网账号" description="DataStorm 全网账号汇总：CSDN 数据风暴 DataStorm、公众号何止代码、GitHub、小红书与抖音。">
+  <PageHero eyebrow="ACCOUNT MATRIX" title="全网账号" description="同一个 DataStorm，在不同平台提供不同形态的内容。已上线、迁移中与敬请期待分别标注；没有真实地址的账号不生成跳转。" index="05" />
+  <section class="section section--white">
+    <div class="container">
+      <div class="account-grid">
+        {accounts.map((account) => <AccountCard account={account} detailed />)}
+      </div>
+      <p class="page-intro-note">微信扫码关注「何止代码」，获取数据与 AI 深度文章和更新。</p>
+    </div>
+  </section>
+</BaseLayout>

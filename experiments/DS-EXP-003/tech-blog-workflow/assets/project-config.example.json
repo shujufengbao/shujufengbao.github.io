@@ -1,0 +1,16 @@
+{
+  "article_dir": "文章",
+  "topic_library": "文章/选题库.md",
+  "handoff": "handoff.md",
+  "default_hot_list": "https://tophub.today/c/tech",
+  "images": {
+    "enabled": true,
+    "cover_count": 1,
+    "content_count": 3,
+    "width": 1600,
+    "height": 900,
+    "format": "PNG"
+  },
+  "publish_after_create": false,
+  "git_commit_after_create": false
+}
